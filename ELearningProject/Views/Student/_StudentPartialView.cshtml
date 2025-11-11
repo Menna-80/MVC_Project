@@ -1,0 +1,80 @@
+﻿@using ELearningProject.ViewModels
+@model AddStudentVM
+
+
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+<div class="row mb-3">
+    <div class="col-md-6">
+        <label asp-for="Name" class="form-label fw-semibold"></label>
+        <input asp-for="Name" class="form-control form-control-lg" placeholder="Enter student name" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="SSN" class="form-label fw-semibold"></label>
+        <input asp-for="SSN" type="number" class="form-control form-control-lg" placeholder="Enter SSN" />
+        <span asp-validation-for="SSN" class="text-danger"></span>
+    </div>
+</div>
+
+<div class="row mb-3">
+    <div class="col-md-6">
+        <label asp-for="Age" class="form-label fw-semibold"></label>
+        <input asp-for="Age" type="number" class="form-control form-control-lg" placeholder="Enter age" />
+        <span asp-validation-for="Age" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="DepartmentId" class="form-label fw-semibold"></label>
+        <select asp-for="DepartmentId" class="form-select form-select-lg"
+                asp-items="@(new SelectList(Model.deptList, "Id", "Name"))">
+            <option value="">-- Select Department --</option>
+        </select>
+        <span asp-validation-for="DepartmentId" class="text-danger"></span>
+    </div>
+</div>
+
+<div class="col-md-5 mb-3">
+    <label class="form-label fw-semibold d-block">Gender</label>
+    <div class="form-check form-check-inline">
+        <input asp-for="Gender" class="form-check-input" type="radio" value="Male" id="male" />
+        <label class="form-check-label" for="male">Male</label>
+    </div>
+    <div class="form-check form-check-inline">
+        <input asp-for="Gender" class="form-check-input" type="radio" value="Female" id="female" />
+        <label class="form-check-label" for="female">Female</label>
+    </div>
+    <span asp-validation-for="Gender" class="text-danger d-block"></span>
+</div>
+
+<div class="mb-3">
+    <label class="form-label fw-semibold d-block">Courses</label>
+    <div class="row">
+        @foreach (var course in Model.crsList)
+        {
+            var isSelected = Model.SelectedCourses != null && Model.SelectedCourses.Contains(course.Id);
+
+            <div class="col-md-4 mb-2">
+                <div class="form-check">
+                    <input class="form-check-input"
+                           type="checkbox"
+                           name="SelectedCourses"
+                           value="@course.Id"
+                           id="course_@course.Id"
+                           @(isSelected ? "checked" : "") />
+                    <label class="form-check-label" for="course_@course.Id">
+                        @course.Name
+                    </label>
+                </div>
+            </div>
+        }
+    </div>
+    <span asp-validation-for="SelectedCourses" class="text-danger"></span>
+</div>
+
+<div class="d-flex justify-content-end mt-4">
+    <a asp-action="getallstudents" asp-controller="Student" class="btn btn-secondary btn-lg px-4 me-2">Cancel</a>
+    <button type="submit" class="btn btn-success btn-lg px-4">Save</button>
+</div>
+

@@ -1,0 +1,41 @@
+﻿@using ELearningProject.ViewModels
+@model StudentDetailsViewModel
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-center">Student Details</h2>
+
+    <div class="card shadow p-4 mb-4">
+        <h4>Basic Information</h4>
+        <hr />
+        <p><strong>Name:</strong> @Model.name</p>
+        
+        <p><strong>Age:</strong> @Model.age</p>
+        <p><strong>Gender:</strong> @Model.gender</p>
+        
+        <p><strong>Department:</strong> @Model.DeptName</p>
+    </div>
+
+    <div class="card shadow p-4">
+        <h4>Courses & Grades</h4>
+        <hr />
+        <table class="table table-bordered table-striped text-center align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Course</th>
+                    <th>Grade</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.studentGradesVMs)
+                {
+                    <tr>
+                        <td>@item.Courses</td>
+                        <td style="color:@item.Color; font-weight:bold;">
+                            @item.grades
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

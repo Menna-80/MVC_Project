@@ -1,0 +1,21 @@
+# Build Folders
+bin/
+obj/
+
+# Visual Studio Files
+.vs/
+*.user
+*.suo
+
+# Rider
+.idea/
+
+# Resharper
+_ReSharper*/
+
+# Packages
+*.nupkg
+*.snupkg
+
+# EF Migrations 
+Migrations/

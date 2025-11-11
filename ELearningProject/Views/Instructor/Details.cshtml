@@ -1,0 +1,20 @@
+﻿@model Instructor
+
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-center">Course Details</h2>
+
+    <div class="card shadow p-4 mb-4">
+        <h4>Basic Information</h4>
+        <hr />
+        <p><strong>Name:</strong> @Model.Name</p>
+        <p><strong>Age:</strong> @Model.Age</p>
+        <p><strong>Address:</strong> @Model.Address</p>
+        <p><strong>Salary:</strong> @Model.Salary</p>
+        <p><strong>Degree:</strong> @Model.Degree</p>
+		<p>
+			<strong>Department:</strong>@Model.Department?.Name
+</p>
+
+    </div>
+</div>

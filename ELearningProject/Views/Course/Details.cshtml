@@ -1,0 +1,19 @@
+﻿
+@model Course
+
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-center">Course Details</h2>
+
+    <div class="card shadow p-4 mb-4">
+        <h4>Basic Information</h4>
+        <hr />
+        <p><strong>Name:</strong> @Model.Name</p>
+        <p><strong>Topic:</strong> @Model.Topic</p>
+        <p><strong>Description:</strong> @Model.Description</p>
+        <p><strong>MinDegree:</strong> @Model.MinDegree</p>
+        <p><strong>Degree:</strong> @Model.Degree</p>
+        <p><strong>Department:</strong>@foreach (var c in Model.CourseDepartments) {@c.Department.Name }</p>
+
+    </div>
+</div>
